@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0B5" />
+      <stop offset="100%" stop-color="#FFEAD0" />
+    </linearGradient>
+
+    
+    <linearGradient id="topBoxTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB957" />
+      <stop offset="100%" stop-color="#FFA329" />
+    </linearGradient>
+    <linearGradient id="topBoxLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA93A" />
+      <stop offset="100%" stop-color="#F28A14" />
+    </linearGradient>
+    <linearGradient id="topBoxRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F08613" />
+      <stop offset="100%" stop-color="#D96D06" />
+    </linearGradient>
+
+    
+    <linearGradient id="botBoxTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA733" />
+      <stop offset="100%" stop-color="#F58D14" />
+    </linearGradient>
+    <linearGradient id="botBoxLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FA941C" />
+      <stop offset="100%" stop-color="#E87708" />
+    </linearGradient>
+    <linearGradient id="botBoxRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E67307" />
+      <stop offset="100%" stop-color="#CC5D00" />
+    </linearGradient>
+
+    
+    <filter id="boxShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" />
+      <feOffset dx="0" dy="4" result="offsetblur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.28" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="200" height="200" fill="url(#bgGrad)" />
+
+  
+  <g id="bottom-box">
+    
+    <polygon points="100,82 186,124 100,166 14,124" fill="url(#botBoxTop)" />
+    
+    <polygon points="14,124 100,166 100,200 14,200" fill="url(#botBoxLeft)" />
+    
+    <polygon points="100,166 186,124 186,200 100,200" fill="url(#botBoxRight)" />
+    
+    
+    <polyline points="14,124 100,166 186,124" fill="none" stroke="#FFBE66" stroke-width="1" opacity="0.6" />
+    <line x1="100" y1="166" x2="100" y2="200" stroke="#FFAE42" stroke-width="1" opacity="0.4" />
+  </g>
+
+  
+  <g id="top-box" filter="url(#boxShadow)">
+    
+    <polygon points="100,22 156,49 100,76 44,49" fill="url(#topBoxTop)" />
+    
+    <polygon points="44,49 100,76 100,142 44,115" fill="url(#topBoxLeft)" />
+    
+    <polygon points="100,76 156,49 156,115 100,142" fill="url(#topBoxRight)" />
+
+    
+    
+    <polygon points="69,34.5 75,31.5 131,58.5 125,61.5" fill="#C46B14" opacity="0.85" />
+    
+    <polygon points="125,31.5 131,34.5 75,61.5 69,58.5" fill="#B55E0C" opacity="0.85" />
+
+    
+    
+    <polygon points="69,58.5 75,61.5 75,86 69,83" fill="#B8600E" opacity="0.9" />
+    
+    <polygon points="125,61.5 131,58.5 131,79 125,82" fill="#9E4E06" opacity="0.9" />
+
+    
+    <polyline points="44,49 100,76 156,49" fill="none" stroke="#FFD08A" stroke-width="1.2" opacity="0.75" />
+    <line x1="100" y1="76" x2="100" y2="142" stroke="#FFC069" stroke-width="1" opacity="0.5" />
+  </g>
+</svg>

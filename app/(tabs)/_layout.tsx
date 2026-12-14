@@ -1,70 +1,154 @@
-import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { Tabs, useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+import { ClipboardList, Home } from "lucide-react-native";
+
+import { COLORS } from "../../constants/colors";
+
+function CustomTabBar({ state }: any) {
+  const insets = useSafeAreaInsets();
+  const router = useRouter();
+
+  const tabs = [
+    {
+      name: "index",
+      label: "Home",
+      Icon: Home,
+      href: "/(tabs)",
+    },
+    {
+      name: "orders",
+      label: "Orders",
+      Icon: ClipboardList,
+      href: "/(tabs)/orders",
+    },
+  ];
 
   return (
+    <View
+      style={[
+        styles.tabBarWrapper,
+        { paddingBottom: Math.max(insets.bottom, 8) },
+      ]}
+    >
+      <View style={styles.tabBar}>
+        {tabs.map((tab) => {
+          const routeIndex = state?.routes?.findIndex(
+            (route: any) => route.name === tab.name
+          );
+
+          if (routeIndex === undefined || routeIndex === -1) {
+            return null;
+          }
+
+          const focused = state.index === routeIndex;
+          const color = focused ? COLORS.accent : COLORS.primary;
+          const Icon = tab.Icon;
+
+          const onPress = () => {
+            if (!focused) {
+              router.navigate(tab.href as any);
+            }
+          };
+
+          return (
+            <Pressable key={tab.name} onPress={onPress} style={styles.tabItem}>
+              <Icon
+                size={23}
+                color={color}
+                strokeWidth={focused ? 2.5 : 1.9}
+                fill={focused && tab.name === "index" ? color : "none"}
+              />
+
+              <Text
+                style={[
+                  styles.tabLabel,
+                  { color },
+                  focused && styles.activeLabel,
+                ]}
+              >
+                {tab.label}
+              </Text>
+
+              <View
+                style={[styles.activeIndicator, { opacity: focused ? 1 : 0 }]}
+              />
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+export default function TabLayout() {
+  return (
     <Tabs
+      tabBar={(props) => <CustomTabBar {...props} />}
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="two"
-        options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
+        headerShown: false,
+      }}
+    >
+      <Tabs.Screen name="index" options={{ title: "Home" }} />
+
+      <Tabs.Screen name="orders" options={{ title: "Orders" }} />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  tabBarWrapper: {
+    position: "absolute",
+    bottom: 0,
+    left: 10,
+    right: 10,
+    backgroundColor: "transparent",
+  },
+
+  tabBar: {
+    height: 68,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-around",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 19,
+    paddingHorizontal: 8,
+    shadowColor: COLORS.primary,
+    shadowOffset: {
+      width: 0,
+      height: -2,
+    },
+    shadowOpacity: 0.07,
+    shadowRadius: 9,
+    elevation: 8,
+  },
+
+  tabItem: {
+    flex: 1,
+    height: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingTop: 7,
+  },
+
+  tabLabel: {
+    fontSize: 11,
+    fontWeight: "500",
+    marginTop: 4,
+  },
+
+  activeLabel: {
+    fontWeight: "700",
+  },
+
+  activeIndicator: {
+    position: "absolute",
+    bottom: 2,
+    width: 43,
+    height: 3,
+    borderRadius: 3,
+    backgroundColor: COLORS.accent,
+  },
+});
