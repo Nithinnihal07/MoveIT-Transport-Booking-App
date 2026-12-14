@@ -39,11 +39,11 @@ import {
 import { getRoadRoute, type RouteDetails } from "../services/routeServices";
 
 const VEHICLE_IMAGES: Record<string, ImageSourcePropType> = {
-  "2-wheeler": require("../assets/images/two-wheeler.png"),
-  "3-wheeler": require("../assets/images/three-weeler.png"),
-  "tata-ace": require("../assets/images/tata-ace.png"),
-  "pickup-8ft": require("../assets/images/truck.png"),
-  "tata-407": require("../assets/images/tata-truck.png"),
+  "2-wheeler": require("../assets/images/two-wheeler.webp"),
+  "3-wheeler": require("../assets/images/three-weeler.webp"),
+  "tata-ace": require("../assets/images/tata-ace.webp"),
+  "pickup-8ft": require("../assets/images/truck.webp"),
+  "tata-407": require("../assets/images/tata-truck.webp"),
 };
 
 const parseLocation = (value?: string | string[]): SelectedLocation | null => {
@@ -104,7 +104,7 @@ export default function VehicleScreen() {
       } catch (err) {
         if (isActive) {
           setError(
-            "Unable to calculate route. Please check your internet connection and try again."
+            "Unable to calculate route. Please check your internet connection and try again.",
           );
         }
       } finally {
@@ -129,13 +129,13 @@ export default function VehicleScreen() {
       calculateVehicleFare(
         vehicle,
         routeDetails.distanceKm,
-        routeDetails.durationMinutes
-      )
+        routeDetails.durationMinutes,
+      ),
     );
   }, [routeDetails]);
 
   const selectedVehicle = vehicleFares.find(
-    (vehicle) => vehicle.id === selectedVehicleId
+    (vehicle) => vehicle.id === selectedVehicleId,
   );
 
   const formatDistance = (distance: number) => {

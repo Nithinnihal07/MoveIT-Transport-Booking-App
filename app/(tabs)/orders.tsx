@@ -19,24 +19,24 @@ import { COLORS } from "../../constants/colors";
 import { useBookings } from "../../store/bookingStore";
 
 const VEHICLE_IMAGES_BY_ID: Record<string, ImageSourcePropType> = {
-  "2-wheeler": require("../../assets/images/two-wheeler.png"),
-  "3-wheeler": require("../../assets/images/three-weeler.png"),
-  "tata-ace": require("../../assets/images/tata-ace.png"),
-  "pickup-8ft": require("../../assets/images/truck.png"),
-  "tata-407": require("../../assets/images/tata-truck.png"),
+  "2-wheeler": require("../../assets/images/two-wheeler.webp"),
+  "3-wheeler": require("../../assets/images/three-weeler.webp"),
+  "tata-ace": require("../../assets/images/tata-ace.webp"),
+  "pickup-8ft": require("../../assets/images/truck.webp"),
+  "tata-407": require("../../assets/images/tata-truck.webp"),
 };
 
 const VEHICLE_IMAGES_BY_NAME: Record<string, ImageSourcePropType> = {
-  "2 Wheeler": require("../../assets/images/two-wheeler.png"),
-  "3 Wheeler": require("../../assets/images/three-weeler.png"),
-  "Tata Ace": require("../../assets/images/tata-ace.png"),
-  "Pickup 8ft": require("../../assets/images/truck.png"),
-  "Tata 407": require("../../assets/images/tata-truck.png"),
+  "2 Wheeler": require("../../assets/images/two-wheeler.webp"),
+  "3 Wheeler": require("../../assets/images/three-weeler.webp"),
+  "Tata Ace": require("../../assets/images/tata-ace.webp"),
+  "Pickup 8ft": require("../../assets/images/truck.webp"),
+  "Tata 407": require("../../assets/images/tata-truck.webp"),
 };
 
 const getVehicleImageSource = (
   vehicleId?: string,
-  vehicleName?: string
+  vehicleName?: string,
 ): ImageSourcePropType | null => {
   if (vehicleId && VEHICLE_IMAGES_BY_ID[vehicleId]) {
     return VEHICLE_IMAGES_BY_ID[vehicleId];
@@ -60,7 +60,7 @@ export default function OrdersScreen() {
 
   const latestBooking = useMemo(
     () => bookings.find((booking) => booking.id === newBookingId),
-    [bookings, newBookingId]
+    [bookings, newBookingId],
   );
 
   return (
@@ -131,7 +131,7 @@ export default function OrdersScreen() {
             bookings.map((booking) => {
               const imageSource = getVehicleImageSource(
                 (booking as { vehicleId?: string }).vehicleId,
-                booking.vehicleName
+                booking.vehicleName,
               );
 
               return (
@@ -176,8 +176,8 @@ export default function OrdersScreen() {
                           booking.status === "Confirmed"
                             ? styles.confirmedBadge
                             : booking.status === "Completed"
-                            ? styles.completedBadge
-                            : styles.transitBadge,
+                              ? styles.completedBadge
+                              : styles.transitBadge,
                         ]}
                       >
                         <Text
@@ -186,8 +186,8 @@ export default function OrdersScreen() {
                             booking.status === "Confirmed"
                               ? styles.confirmedText
                               : booking.status === "Completed"
-                              ? styles.completedText
-                              : styles.transitText,
+                                ? styles.completedText
+                                : styles.transitText,
                           ]}
                         >
                           {booking.status}

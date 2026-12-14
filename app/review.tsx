@@ -34,11 +34,11 @@ type PaymentMethod = "wallet" | "cash";
 const WALLET_BALANCE = 500;
 
 const VEHICLE_IMAGES: Record<string, ImageSourcePropType> = {
-  "2-wheeler": require("../assets/images/two-wheeler.png"),
-  "3-wheeler": require("../assets/images/three-weeler.png"),
-  "tata-ace": require("../assets/images/tata-ace.png"),
-  "pickup-8ft": require("../assets/images/truck.png"),
-  "tata-407": require("../assets/images/tata-truck.png"),
+  "2-wheeler": require("../assets/images/two-wheeler.webp"),
+  "3-wheeler": require("../assets/images/three-weeler.webp"),
+  "tata-ace": require("../assets/images/tata-ace.webp"),
+  "pickup-8ft": require("../assets/images/truck.webp"),
+  "tata-407": require("../assets/images/tata-truck.webp"),
 };
 
 const parseJson = <T,>(value?: string | string[]): T | null => {
@@ -67,17 +67,17 @@ export default function ReviewScreen() {
   // RECEIVE DATA FROM SCREEN 3
   const pickup = useMemo(
     () => parseJson<SelectedLocation>(params.pickup),
-    [params.pickup]
+    [params.pickup],
   );
 
   const drop = useMemo(
     () => parseJson<SelectedLocation>(params.drop),
-    [params.drop]
+    [params.drop],
   );
 
   const selectedVehicle = useMemo(
     () => parseJson<VehicleFare>(params.selectedVehicle),
-    [params.selectedVehicle]
+    [params.selectedVehicle],
   );
 
   const distanceKm = Number(params.distanceKm);

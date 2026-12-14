@@ -56,7 +56,7 @@ export default function HomeScreen() {
 
         {/* HERO BANNER */}
         <ImageBackground
-          source={require("../../assets/images/home-banner.png")}
+          source={require("../../assets/images/home-banner.webp")}
           style={[styles.banner, { width: screenWidth }]}
           resizeMode="cover"
         >
